@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descifrado Cesar</title>
+</head>
+<body>
+    
+    <script>
+        let abc=["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "ñ", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"];
+        let texto_cifrado = prompt("Ingresa el texto a descifrar (en minúsculas)");
+        let key = parseInt(prompt("Ingresa la llave de descifrado"));
+        let texto_descifrado = [];
+
+        texto_cifrado = texto_cifrado.split(""); // split convierte string a array
+
+        for (let element of texto_cifrado) // recorre cada elemento del array
+        {
+            let index = abc.indexOf(element);
+
+            if (index - key < 0)
+            {
+                texto_descifrado.push(abc[(index - key) + abc.length]);
+            } else {
+                texto_descifrado.push(abc[index - key]);
+            }
+        }
+        
+        console.log(texto_descifrado.join("")); // join convierte array a string
+    </script>
+
+</body>
+</html>
